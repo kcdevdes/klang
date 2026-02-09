@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="klang.KlangEngineTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-02-09T23:37:23" hostname="HIN-MBP.local" time="0.095">
+  <properties/>
+  <testcase name="specArithmeticExampleWorks()" classname="klang.KlangEngineTest" time="0.07"/>
+  <testcase name="classAndMethodCallWorks()" classname="klang.KlangEngineTest" time="0.008"/>
+  <testcase name="undefinedNameIsRuntimeError()" classname="klang.KlangEngineTest" time="0.002"/>
+  <testcase name="importAliasWorks()" classname="klang.KlangEngineTest" time="0.003"/>
+  <testcase name="returnOutsideFunctionIsSemanticError()" classname="klang.KlangEngineTest" time="0.002"/>
+  <testcase name="mixedIndentationIsLexError()" classname="klang.KlangEngineTest" time="0.002"/>
+  <testcase name="forRangeBuiltinWorks()" classname="klang.KlangEngineTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
