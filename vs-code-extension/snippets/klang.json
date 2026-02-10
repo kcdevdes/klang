@@ -1,0 +1,70 @@
+{
+  "함수 정의": {
+    "prefix": "func",
+    "body": [
+      "${1:함수이름} 정의(${2:매개변수}):",
+      "  ${3:값} 반환"
+    ],
+    "description": "Klang function definition"
+  },
+  "클래스 정의": {
+    "prefix": "class",
+    "body": [
+      "${1:클래스이름} 설계:",
+      "  ${2:속성} = ${3:초기값}",
+      "",
+      "  ${4:메서드} 정의(자신${5:, 값}):",
+      "    ${6:자신.${2} = 자신.${2} + 값}"
+    ],
+    "description": "Klang class definition"
+  },
+  "if / elif / else": {
+    "prefix": "if",
+    "body": [
+      "만약 ${1:조건}:",
+      "  ${2}",
+      "그밖에 ${3:다른조건}:",
+      "  ${4}",
+      "아니면:",
+      "  ${5}"
+    ],
+    "description": "Klang if/elif/else"
+  },
+  "while": {
+    "prefix": "while",
+    "body": [
+      "${1:조건} 동안:",
+      "  ${2}"
+    ],
+    "description": "Klang while loop"
+  },
+  "for range": {
+    "prefix": "for",
+    "body": [
+      "(${1:n}) 범위 안 ${2:i} 반복:",
+      "  ${3:(${2}) 출력}"
+    ],
+    "description": "Klang for loop with 범위"
+  },
+  "postfix call": {
+    "prefix": "call",
+    "body": [
+      "(${1:인자}) ${2:함수이름}"
+    ],
+    "description": "Klang postfix function call"
+  },
+  "import": {
+    "prefix": "import",
+    "body": [
+      "${1:모듈}에서 ${2:이름} 불러오기"
+    ],
+    "description": "Klang import"
+  },
+  "const": {
+    "prefix": "const",
+    "body": [
+      "!${1:이름} = ${2:값}"
+    ],
+    "description": "Klang constant declaration"
+  }
+}

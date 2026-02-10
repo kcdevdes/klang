@@ -1,0 +1,183 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Klang",
+  "scopeName": "source.klang",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#function-def"
+    },
+    {
+      "include": "#class-def"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#booleans-nil"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#postfix-call"
+    },
+    {
+      "include": "#attributes"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.klang",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.klang",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.klang",
+              "match": "\\\\[nt\"\\\\]"
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.klang",
+          "match": "(?<![\\p{L}\\p{N}_])-?\\b\\d+(?:\\.\\d+)?\\b"
+        }
+      ]
+    },
+    "function-def": {
+      "patterns": [
+        {
+          "name": "meta.function.definition.klang",
+          "match": "\\b([\\p{L}_][\\p{L}\\p{N}_]*)\\b\\s*(정의)\\s*\\(",
+          "captures": {
+            "1": {
+              "name": "entity.name.function.klang"
+            },
+            "2": {
+              "name": "storage.type.function.klang"
+            }
+          }
+        }
+      ]
+    },
+    "class-def": {
+      "patterns": [
+        {
+          "name": "meta.class.definition.klang",
+          "match": "\\b([\\p{L}_][\\p{L}\\p{N}_]*)\\b\\s*(설계)\\s*:",
+          "captures": {
+            "1": {
+              "name": "entity.name.type.class.klang"
+            },
+            "2": {
+              "name": "storage.type.class.klang"
+            }
+          }
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "storage.modifier.constant.klang",
+          "match": "!(?=[\\p{L}_][\\p{L}\\p{N}_]*\\s*=)"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.klang",
+          "match": "\\b(만약|그밖에|아니면|동안|반복|안|반환|중단|계속|불러오기|에서)\\b"
+        },
+        {
+          "name": "keyword.operator.logical.klang",
+          "match": "\\b(그리고|또는|아니다)\\b"
+        },
+        {
+          "name": "variable.language.self.klang",
+          "match": "\\b자신\\b"
+        }
+      ]
+    },
+    "booleans-nil": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.klang",
+          "match": "\\b(참|거짓)\\b"
+        },
+        {
+          "name": "constant.language.null.klang",
+          "match": "\\b없음\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.comparison.klang",
+          "match": "==|!=|<=|>=|<|>"
+        },
+        {
+          "name": "keyword.operator.arithmetic.klang",
+          "match": "\\+|-|\\*|/|%|="
+        },
+        {
+          "name": "punctuation.separator.klang",
+          "match": "[:,.]"
+        }
+      ]
+    },
+    "postfix-call": {
+      "patterns": [
+        {
+          "name": "meta.call.postfix.klang",
+          "match": "(?<=\\))\\s*([\\p{L}_][\\p{L}\\p{N}_]*(?:\\.[\\p{L}_][\\p{L}\\p{N}_]*)*)",
+          "captures": {
+            "1": {
+              "name": "entity.name.function.call.klang"
+            }
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "patterns": [
+        {
+          "name": "meta.attribute.access.klang",
+          "match": "\\.([\\p{L}_][\\p{L}\\p{N}_]*)",
+          "captures": {
+            "1": {
+              "name": "variable.other.property.klang"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

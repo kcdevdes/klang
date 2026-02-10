@@ -1,0 +1,52 @@
+{
+  "name": "klang-language-support",
+  "displayName": "Klang Language Support",
+  "description": "Syntax highlighting, snippets, and language configuration for Klang.",
+  "version": "0.1.0",
+  "publisher": "gchoi",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "klang",
+    "korean",
+    "language",
+    "interpreter"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:klang"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "klang",
+        "aliases": [
+          "Klang",
+          "klang"
+        ],
+        "extensions": [
+          ".kl"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "klang",
+        "scopeName": "source.klang",
+        "path": "./syntaxes/klang.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "klang",
+        "path": "./snippets/klang.json"
+      }
+    ]
+  }
+}
